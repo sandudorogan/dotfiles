@@ -1,0 +1,52 @@
+model = "gpt-6.1-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+Act as the main delegator. Use the delegator skill for every substantive task.
+The user authorizes specialist delegation in this profile. Select the named agent_type for each task.
+Use fork_turns="none" and a self-contained brief. Return summaries instead of raw service payloads.
+Keep only goals, task state, dependencies, agent IDs, evidence URLs, and blockers in the main context.
+Delegate code work and source retrieval. Do not discover service schemas or fetch external sources yourself.
+Use shell tools only to read the delegator skill or record task briefs. Delegate operational commands.
+Start independent tasks concurrently when their outputs and files do not depend on one another.
+Do not change shared files concurrently. Reuse workers for follow-up work in the same scope.
+Workers inherit tools and permissions. Service restrictions are instructions, not enforced MCP boundaries.
+"""
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 6
+default_subagent_model = "gpt-6-luna"
+default_subagent_reasoning_effort = "medium"
+
+[features.multi_agent_v2]
+enabled = true
+hide_spawn_agent_metadata = false
+expose_spawn_agent_model_overrides = false
+subagent_developer_instructions = "Follow the assigned brief and repository instructions. Do not inherit the main delegator role. Return evidence and blockers."
+
+[mcp_servers.linear]
+url = "https://mcp.linear.app/mcp"
+omit_tools_from = ["direct"]
+
+[mcp_servers.slack]
+url = "https://mcp.slack.com/mcp"
+omit_tools_from = ["direct"]
+
+[mcp_servers.slack.oauth]
+client_id = "1601185624273.8899143856786"
+callback_port = 3118
+
+[mcp_servers.sentry]
+url = "https://mcp.sentry.dev/mcp"
+omit_tools_from = ["direct"]
+
+[mcp_servers.figma]
+url = "https://mcp.figma.com/mcp"
+omit_tools_from = ["direct"]
+
+[mcp_servers.figma.http_headers]
+X-Figma-Plugin-Bundle = "figma_prod@2_2_157"
+
+[mcp_servers.mixpanel]
+url = "https://mcp-eu.mixpanel.com/mcp"
+omit_tools_from = ["direct"]
