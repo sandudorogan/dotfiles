@@ -1,0 +1,13 @@
+#!/usr/bin/env zsh
+# opencode on abliteration.ai. Sessions, prompt history, logs and tmp live on
+# a RAM disk that is detached on exit, so no prompt reaches the local disk.
+
+dev=$(hdiutil attach -nomount ram://1048576 | awk '{print $1}')
+trap 'hdiutil detach $dev -force >/dev/null' EXIT
+diskutil erasevolume APFS ablit-$$ $dev >/dev/null
+vol=/Volumes/ablit-$$
+
+ABLIT_KEY=$(security find-generic-password -s abliteration -w) \
+OPENCODE_CONFIG=~/.config/opencode/abliteration.jsonc \
+XDG_DATA_HOME=$vol/data XDG_STATE_HOME=$vol/state TMPDIR=$vol/tmp \
+  opencode "$@"
