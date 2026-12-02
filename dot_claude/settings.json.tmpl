@@ -153,6 +153,23 @@
         ]
       }
     ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{ .chezmoi.homeDir }}/.claude/hooks/cljfmt-fix.sh",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "{{ .chezmoi.homeDir }}/.claude/hooks/no-comments.ts",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "PreCompact": [
       {
         "matcher": "",
@@ -202,6 +219,10 @@
         "repo": "JuliusBrussee/caveman"
       }
     }
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",

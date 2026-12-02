@@ -70,3 +70,6 @@
 	format = ssh
 [gpg "ssh"]
 	allowedSignersFile = {{ .chezmoi.homeDir }}/.ssh/allowed_signers
+[hook "no-ai-trailer"]
+  event = commit-msg
+  command = {{ .chezmoi.homeDir }}/.config/git/hooks/no-ai-trailer

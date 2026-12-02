@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+hits=$(grep -inE '^co-authored-by:.*(claude|anthropic|openai|codex|copilot|cursor|gemini)|generated (with|by) .*(claude|codex|copilot|cursor|gemini|ai)' "$1" | grep -v '^[0-9]*:#') || exit 0
+
+cat >&2 <<EOF
+commit-msg: AI attribution found in the commit message:
+$hits
+
+Commits go out under the author's own name. Delete these lines and commit again.
+Do not use --no-verify.
+EOF
+exit 1
