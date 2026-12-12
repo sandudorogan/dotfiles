@@ -1,0 +1,4 @@
+export ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
+
+# Load API keys and secrets (needed by non-interactive login shells, e.g. LaunchAgents)
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
