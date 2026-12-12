@@ -34,6 +34,7 @@ Always edit the chezmoi source files, never the target files directly.
 - **No fallback logic**: Do not add fallback logic unless explicitly told to and agreed with the user
 - **Minimize diffs**: Prefer the smallest change that satisfies the request. Avoid unrelated refactors or style rewrites unless necessary for correctness
 - **Scope by merge-base**: When reviewing or bounding a change on a branch, diff against the merge-base (`git diff main...HEAD`), not just the working tree. Touch only what the task requires
+- **Git worktrees**: Always work in a git worktree. Do not check out a feature or PR branch in the primary repo (`~/workdir/<project>`). Detect isolation first; if already on the target branch in a worktree, work there. Otherwise add one under `.worktrees/<branch>` (or reuse the worktree already attached to that branch). A branch can be checked out in only one worktree — if git reports it is already in use, work at that path. Never `git checkout` the target branch in the main tree.
 
 ## Commit Messages
 

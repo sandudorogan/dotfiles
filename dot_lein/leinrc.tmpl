@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "darwin" -}}
+case " ${PROFILE:-} $* " in
+  *" test "*|*" test:"*|*kaocha*|*karma-test*)
+    export JVM_OPTS="${JVM_OPTS:-${JAVA_OPTS:-}} -Djava.awt.headless=true"
+    ;;
+esac
+{{ end -}}

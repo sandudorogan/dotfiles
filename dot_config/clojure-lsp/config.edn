@@ -45,8 +45,7 @@
                                       with-fn-validation      [[:block 0]]
                                       with-responses          [[:block 0]]
                                       with-scopes             [[:block 1]]}
-                                     :split-keypairs-over-multiple-lines? true
-                                     :identation?                         true
+                                     :indentation?                        true
                                      :remove-surrounding-whitespace?      true
                                      :remove-trailing-whitespace?         true
                                      :insert-missing-whitespace?          true

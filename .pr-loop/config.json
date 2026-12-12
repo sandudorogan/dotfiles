@@ -11,6 +11,7 @@
   "projects": {
     "iprally/iprally": {
       "fix": {
+        "base_update": "rebase",
         "gates": [
           {
             "name": "cljfmt",
@@ -32,7 +33,7 @@
               "ui/test/*_test.cljs"
             ],
             "cwd": "ui",
-            "prelude": ". ~/.config/nvm/nvm.sh && nvm use 22.15.1 >/dev/null",
+            "prelude": ". ~/.config/nvm/nvm.sh && nvm install >/dev/null",
             "needs": [
               "ui/node_modules"
             ],
@@ -53,7 +54,7 @@
             },
             "setup": {
               "name": "shadow-cljs compile karma-test",
-              "run": "(cd .. && npm run postinstall) && npx shadow-cljs compile karma-test"
+              "run": "(cd .. && rm -rf loyto/node_modules && npm install --prefer-offline --no-save --no-audit --no-fund) && npx shadow-cljs compile karma-test"
             },
             "run": "npx karma start --single-run --client.args iprally_ui.karma_runner_test.init --client.args {item}",
             "timeout_s": 1800,
@@ -77,7 +78,7 @@
   "review": {
     "enabled": true,
     "workers": 3,
-    "rounds": 8,
+    "rounds": 16,
     "max_added": 4000,
     "trivial": [
       "*.lock",
@@ -154,7 +155,7 @@
   },
   "fix": {
     "enabled": true,
-    "workers": 3,
+    "workers": 6,
     "engine": "codex",
     "model": null,
     "effort": null,
@@ -168,7 +169,15 @@
     "ci_apps": [
       "github-actions"
     ],
+    "base_update": "merge",
     "gates": []
+  },
+  "scope": {
+    "enabled": true,
+    "workers": 2,
+    "model": null,
+    "effort": "medium",
+    "timeout_s": 900
   },
   "refresh": {
     "interval_s": 300,
