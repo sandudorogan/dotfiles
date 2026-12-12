@@ -5,30 +5,36 @@ set -euo pipefail
 
 # Rex reads these on launch and saves its own copy on quit, so quit Rex before apply.
 while read -r key type value; do
-  defaults write com.superlogical.rex "Workspace.$key" "-$type" "$value"
+  defaults write com.superlogical.rex "$key" "-$type" "$value"
 done <<'PREFS'
-activityGrouping string priority
-cursorShader string comet
-cursorShadersEnabled bool true
-darkThemeID string merino-dark
-interfaceStyle string blendTheme
-lightThemeID string merino-light
-paneDensity string comfortable
-paneHeaderVisibility string onHover
-showsPaneHeaders bool false
-sidebarCollapsed bool true
-sidebarPosition string left
-sidebarTextPointSize float 14
-tabBarEdge string bottom
-tabIconTintMode string off
-tabStyle string vertical
-terminalCopyOnSelect bool true
-terminalCursorStyle string block
-terminalCursorStyleForced bool true
-terminalCustomSchemeLinks string ask
-terminalFontName string JetBrainsMonoNL Nerd Font Mono
-terminalFontPointSize float 16
-terminalUseThemePalette bool false
-terminalUsesDisplayP3 bool false
+Workspace.activityGrouping string priority
+Workspace.cursorShader string comet
+Workspace.cursorShadersEnabled bool true
+Workspace.darkThemeID string merino-dark
+Workspace.interfaceStyle string blendTheme
+Workspace.lightThemeID string merino-light
+Workspace.paneDensity string comfortable
+Workspace.paneHeaderVisibility string onHover
+Workspace.showsPaneHeaders bool false
+Workspace.sidebarCollapsed bool true
+Workspace.sidebarPosition string left
+Workspace.sidebarTextPointSize float 14
+Workspace.tabBarEdge string bottom
+Workspace.tabIconTintMode string off
+Workspace.tabStyle string vertical
+Workspace.terminalCopyOnSelect bool true
+Workspace.terminalCursorStyle string block
+Workspace.terminalCursorStyleForced bool true
+Workspace.terminalCustomSchemeLinks string ask
+Workspace.terminalFontName string JetBrainsMonoNL Nerd Font Mono
+Workspace.terminalFontPointSize float 16
+Workspace.terminalUseThemePalette bool false
+Workspace.terminalUsesDisplayP3 bool false
+rex.agents.names-sessions bool true
+rex.server.automatic-restart-enabled bool true
+rex.server.block-plugin-reload-enabled bool false
+rex.server.run-mode string bundled
+rex.server.tailnet-enabled bool false
+rex.server.web-client-origin-patterns array https://rex.superlogical.com
 PREFS
 {{ end -}}
