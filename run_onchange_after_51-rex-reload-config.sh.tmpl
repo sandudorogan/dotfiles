@@ -1,0 +1,19 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+
+# init.lua hash: {{ include "dot_config/rex/init.lua" | sha256sum }}
+
+set -euo pipefail
+
+# A server that isn't running reads init.lua when it starts, so only a live one needs the reload.
+command -v rex >/dev/null || exit 0
+rex --autostart=false server status >/dev/null 2>&1 || exit 0
+
+echo "==> Reloading Rex config..."
+result=$(rex --autostart=false api call server.config_reload)
+jq -r '.diagnostics[]? | "  \(.severity) \(.source // "init.lua"): \(.message)"' <<<"$result" >&2
+if jq -e 'any(.diagnostics[]?; .severity == "error")' <<<"$result" >/dev/null; then
+  echo "Rex skipped the parts of ~/.config/rex/init.lua listed above" >&2
+  exit 1
+fi
+{{ end -}}
