@@ -110,11 +110,10 @@ bindkey '^ ' autosuggest-accept
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
 
-# Load the default NVM Node so child processes like Neovim inherit it.
-export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
+# Set Node for interactive non-login shells and load the nvm command.
+[[ -o login ]] || source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/nvm-path.zsh"
 if [ -s "$NVM_DIR/nvm.sh" ]; then
   \. "$NVM_DIR/nvm.sh" --no-use
-  nvm use --silent default >/dev/null 2>&1
   [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 fi
 
