@@ -36,9 +36,10 @@ homebrew:
     - p7zip
 
     # Clojure ecosystem
-    - clojure
+    - clojure/tools/clojure
     - borkdude/brew/babashka
     - clojure-lsp/brew/clojure-lsp-native
+    - cljfmt
 
     # From existing configs
     - git-delta
