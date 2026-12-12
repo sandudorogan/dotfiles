@@ -1,0 +1,34 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+
+set -euo pipefail
+
+# Rex reads these on launch and saves its own copy on quit, so quit Rex before apply.
+while read -r key type value; do
+  defaults write com.superlogical.rex "Workspace.$key" "-$type" "$value"
+done <<'PREFS'
+activityGrouping string priority
+cursorShader string comet
+cursorShadersEnabled bool true
+darkThemeID string merino-dark
+interfaceStyle string blendTheme
+lightThemeID string merino-light
+paneDensity string comfortable
+paneHeaderVisibility string onHover
+showsPaneHeaders bool false
+sidebarCollapsed bool true
+sidebarPosition string left
+sidebarTextPointSize float 14
+tabBarEdge string bottom
+tabIconTintMode string off
+tabStyle string vertical
+terminalCopyOnSelect bool true
+terminalCursorStyle string block
+terminalCursorStyleForced bool true
+terminalCustomSchemeLinks string ask
+terminalFontName string JetBrainsMonoNL Nerd Font Mono
+terminalFontPointSize float 16
+terminalUseThemePalette bool false
+terminalUsesDisplayP3 bool false
+PREFS
+{{ end -}}
