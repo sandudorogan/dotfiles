@@ -1,0 +1,4 @@
+#!/bin/sh
+# Opens nvim in a new Rex tab and waits for it, so git and friends block until :wq.
+[ -n "$REX_BLOCK" ] || exec nvim "$@"
+exec rex run -c "$PWD" --label nvim --wait -- nvim "$@" >/dev/null

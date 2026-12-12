@@ -41,6 +41,11 @@ cursor-style-blink = true
 # Mouse
 mouse-hide-while-typing = true
 mouse-scroll-multiplier = 3
+# Cmd+Shift-click opens URLs while tmux captures the mouse.
+mouse-shift-capture = never
+# The context menu swallows the right-button release, leaving Ghostty reporting
+# every motion as a right-drag; tmux then eats the next left click as a drag end.
+right-click-action = ignore
 
 # Selection & Clipboard
 copy-on-select = clipboard

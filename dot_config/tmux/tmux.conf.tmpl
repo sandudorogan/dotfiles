@@ -11,6 +11,7 @@ set -ag terminal-overrides ",xterm-ghostty:RGB,xterm-256color:RGB"
 set -as terminal-features ",xterm-ghostty:sixel"
 set -g allow-passthrough on
 set -s extended-keys on
+set -s extended-keys-format csi-u
 
 # ----------------------------------------
 # 2. GENERAL SETTINGS
@@ -58,6 +59,13 @@ bind -r H resize-pane -L 5
 bind -r J resize-pane -D 5
 bind -r K resize-pane -U 5
 bind -r L resize-pane -R 5
+
+# Swap pane positions directionally, focus follows the moved pane.
+# Complements vim-tmux-navigator's C-h/j/k/l focus switching (needs extended-keys).
+bind -n C-S-h swap-pane -s '{left-of}'
+bind -n C-S-j swap-pane -s '{down-of}'
+bind -n C-S-k swap-pane -s '{up-of}'
+bind -n C-S-l swap-pane -s '{right-of}'
 
 # ----------------------------------------
 # 4. COPY MODE
@@ -175,3 +183,8 @@ if "test ! -d ~/.config/tmux/plugins/tpm" \
 
 run '~/.config/tmux/plugins/tpm/tpm'
 source-file {{ .chezmoi.homeDir }}/.config/tmux/plugins/tmux-pane-tree/tmux-pane-tree.tmux
+
+# Resurrect save: prefix -> C-s -> C-a. Extra chord guards against accidental saves.
+# Must come after tpm so it overrides resurrect's default prefix+C-s binding.
+bind C-s switch-client -T resurrect_save
+bind -T resurrect_save C-a run-shell {{ .chezmoi.homeDir }}/.config/tmux/plugins/tmux-resurrect/scripts/save.sh
