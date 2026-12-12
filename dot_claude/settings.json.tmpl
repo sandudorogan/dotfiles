@@ -1,12 +1,14 @@
 {
   "permissions": {
     "allow": [
+      "Bash(python3 ~/.claude/skills/delegator/pr_review.py:*)",
+      "Bash(python3 {{ .chezmoi.homeDir }}/.claude/skills/delegator/pr_review.py:*)",
       "EnterWorktree",
       "ExitWorktree"
     ],
-    "defaultMode": "acceptEdits"
+    "defaultMode": "auto"
   },
-  "model": "claude-fable-5[1m]",
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -21,8 +23,22 @@
           {
             "type": "command",
             "command": "{{ .chezmoi.homeDir }}/.config/tmux/plugins/tmux-pane-tree/scripts/features/hooks/hook-claude.sh",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "{{ .chezmoi.homeDir }}/.claude/hooks/ai-review/stamp-base.sh",
             "timeout": 10,
             "async": true
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
           }
         ]
       }
@@ -59,6 +75,12 @@
           {
             "type": "command",
             "command": "{{ .chezmoi.homeDir }}/.config/tmux/plugins/tmux-pane-tree/scripts/features/hooks/hook-claude.sh",
+            "timeout": 10,
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "{{ .chezmoi.homeDir }}/.claude/hooks/ai-review/poke-nvim.sh",
             "timeout": 10,
             "async": true
           }
@@ -154,23 +176,6 @@
         ]
       }
     ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "{{ .chezmoi.homeDir }}/.claude/hooks/cljfmt-fix.sh",
-            "timeout": 30
-          },
-          {
-            "type": "command",
-            "command": "{{ .chezmoi.homeDir }}/.claude/hooks/no-comments.ts",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
     "PreCompact": [
       {
         "matcher": "",
@@ -196,38 +201,63 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{ .chezmoi.homeDir }}/.claude/hooks/cljfmt-fix.sh",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "{{ .chezmoi.homeDir }}/.claude/hooks/no-comments.ts",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {
-    "safety-net@cc-marketplace": true,
+    "safety-net@cc-marketplace": false,
     "murdho@iprally-plugins": false,
     "context7@claude-plugins-official": false,
     "linear@claude-plugins-official": false,
     "frontend-design@claude-plugins-official": true,
-    "feature-dev@claude-plugins-official": true,
     "slack@claude-plugins-official": false,
-    "caveman@caveman": false,
     "code-simplifier@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": true,
-    "claude-md-management@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": false,
     "figma@claude-plugins-official": false,
-    "playwright@claude-plugins-official": false
+    "playwright@claude-plugins-official": false,
+    "clojure-lsp@claude-code-lsps": true
   },
   "extraKnownMarketplaces": {
-    "caveman": {
+    "claude-code-lsps": {
       "source": {
         "source": "github",
-        "repo": "JuliusBrussee/caveman"
+        "repo": "boostvolt/claude-code-lsps"
       }
     }
   },
+  "feedbackDrafts": "notify",
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-fable-5-1": {
+      "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
+  "agentPushNotifEnabled": true,
+  "voiceEnabled": true,
   "attribution": {
     "commit": "",
     "pr": ""
-  },
-  "alwaysThinkingEnabled": true,
-  "effortLevel": "high",
-  "tui": "fullscreen",
-  "skipDangerousModePermissionPrompt": true,
-  "voiceEnabled": true
+  }
 }
