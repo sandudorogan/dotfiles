@@ -1,0 +1,147 @@
+{
+  "layer" : {
+    "bindings" : [
+      {
+        "action" : "session.next",
+        "keys" : [
+          "ctrl+tab"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "session.previous",
+        "keys" : [
+          "ctrl+shift+tab"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "pane.focus.left",
+        "keys" : [
+          "ctrl+h"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "pane.focus.right",
+        "keys" : [
+          "ctrl+l"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "pane.focus.up",
+        "keys" : [
+          "ctrl+k"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "pane.focus.down",
+        "keys" : [
+          "ctrl+j"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "com.superlogical.terminal.reset",
+        "keys" : [
+          "shift+cmd+r"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "client.sidebar.toggle",
+        "keys" : [
+          "cmd+s"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "pane.split.right",
+        "keys" : [
+          "shift+cmd+l"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "pane.split.up",
+        "keys" : [
+          "shift+cmd+k"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "pane.split.left",
+        "keys" : [
+          "shift+cmd+h"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "pane.split.down",
+        "keys" : [
+          "shift+cmd+j"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "client.scroll.page_up",
+        "keys" : [
+          "ctrl+shift+p"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "client.scroll.page_down",
+        "keys" : [
+          "ctrl+shift+n"
+        ],
+        "source" : "settings"
+      }
+    ],
+    "name" : "settings",
+    "removals" : [
+      {
+        "action" : "session.switch",
+        "keys" : [
+          "ctrl+tab"
+        ]
+      },
+      {
+        "action" : "client.tab.next",
+        "keys" : [
+          "ctrl+tab"
+        ]
+      },
+      {
+        "action" : "client.tab.previous",
+        "keys" : [
+          "ctrl+shift+tab"
+        ]
+      },
+      {
+        "action" : "client.sidebar.toggle",
+        "keys" : [
+          "cmd+\/"
+        ]
+      },
+      {
+        "action" : "pane.split.right",
+        "keys" : [
+          "cmd+d"
+        ]
+      },
+      {
+        "action" : "pane.split.down",
+        "keys" : [
+          "shift+cmd+d"
+        ]
+      }
+    ]
+  },
+  "migrations" : [
+    "bracket-characters"
+  ],
+  "version" : 1
+}

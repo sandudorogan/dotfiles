@@ -37,6 +37,7 @@ symlink_dot_xprofile
 # macOS-only configs (ignored on Linux)
 dot_cursor/
 Library/LaunchAgents/
+Library/Application Support/com.superlogical.rex/
 .local/bin/claude-notify
 .local/share/claude-notify/
 .claude/skills/notify/
